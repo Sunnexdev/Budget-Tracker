@@ -13,20 +13,22 @@ function renderHistory() {
   for (let i = 0; i < historyList.length; i++) {
     const listObject = historyList[i];
     const { description, amount, type } = listObject;
+
+    const colorStyle =
+      type && type.toLowerCase() === 'income' ? 'color: green;' : 'color: red;';
+
     const html = `
-    <div class = "js-div">${description}</div>
-    <div class = "js-div">${amount}</div>
-    <div class = "js-div">${type}</div>
-    <button onclick = "
-    historyList.splice(${i},1);
-    renderHistory();
-    " class = "js-delete-btn">delete</button>
+      <div class="js-div" style="${colorStyle}">
+        <div>${description}</div>
+        <div>$${amount}</div>
+        <div>${type}</div>
+        <button onclick="historyList.splice(${i}, 1); renderHistory();" class="js-delete-btn">delete</button>
+      </div>
     `;
     historyAcc += html;
   }
   historyEl.innerHTML = historyAcc;
 }
-
 addElement.addEventListener('click', (e) => {
   e.preventDefault(); //i am using this to stop the browser from reloading the page since my button is inside the form html element
   addList();
@@ -50,6 +52,7 @@ function addList() {
   amountElement.value = '';
   typeElement.value = '';
 }
+
 /*const todoList = ["make dinner", "wash dishes"];
 
 renderTodoList();

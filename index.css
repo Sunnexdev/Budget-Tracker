@@ -202,13 +202,10 @@ h1 {
   font-weight: 600;
 }
 
-.listed-items {
+.js-div {
   display: grid;
   grid-template-columns: 6fr 2fr 2fr 1fr;
   align-items: center;
-}
-
-.js-div {
   padding: 10px 10px 10px 0;
   font-size: 1.09rem;
   box-sizing: 0 4px 16px rgba(15, 23, 42 0.04);
