@@ -1,0 +1,238 @@
+:root {
+  /* Primary & Brand */
+  --color-navy-primary: #0f172a; /* Total Balance card fill, main headings & key figures */
+  --color-gold-accent: #b88a3b; /* "Add" submit button fill & prompt card labels */
+  --color-gold-hover: #a1772e; /* Hover state for primary gold button */
+  --bg-color: #f4efe6; /* Hover state for primary gold button */
+
+  /* Neutrals & Surfaces */
+  --color-bg-canvas: #f4efe6; /* Main app background & outer frame */
+  --color-bg-surface: #ffffff; /* Elevated cards (Income, Expenses, Chart, Form, History) */
+  --color-bg-footer: #ebe4d8; /* Bottom localStorage notice banner */
+  --color-border-subtle: #e5dfd5; /* Card outlines, input borders & row dividers */
+
+  /* Typography */
+  --color-text-primary: #111827; /* Primary headings, labels & transaction descriptions */
+  --color-text-secondary: #6b7280; /* Subtitles, hints & timestamps ("1 year ago") */
+  --color-text-inverse: #ffffff; /* Text inside dark navy & gold buttons/cards */
+
+  /* Semantic Status & Badges */
+  --color-income: #16a34a; /* Total Income value/arrow, Income badge text & bar start */
+  --color-income-bg: #dcfce7; /* Soft pill background for Income badges */
+  --color-expense: #dc2626; /* Total Expenses value/arrow, Expense text & trash icons */
+  --color-expense-bg: #fee2e2; /* Soft pill background for Expense & toggle fills */
+
+  /* "Where the Money Goes" Chart Segments */
+  --color-chart-food: #1f9d7a; /* Food slice & legend dot */
+  --color-chart-rent: #d4a038; /* Rent slice & legend dot */
+  --color-chart-entertainment: #ea7b2b; /* Entertainment slice & legend dot */
+  --color-chart-utilities: #7c5dfa; /* Utilities slice & legend dot */
+  --color-chart-others: #2563eb; /* Others slice & legend dot */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  padding-inline: 6rem;
+  padding-block: 3rem;
+  background-color: var(--bg-color);
+}
+
+h1 {
+  color: var(--color-navy-primary);
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* TOTAL BALANCE */
+.total-balance {
+  background-color: var(--color-navy-primary);
+  padding: 4rem 3rem;
+  color: var(--color-text-inverse);
+  border-radius: 5px;
+}
+
+.total-balance h1 {
+  color: var(--color-gold-accent);
+  margin-top: 0.5rem;
+  font-size: 2.5rem;
+}
+
+/* BUDGETS STATS */
+.budget-stats-container {
+  display: flex;
+  column-gap: 1rem;
+}
+
+.budget-stats {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.total-income,
+.total-expenses,
+.statistics {
+  padding: 2rem;
+  background-color: var(--color-bg-surface);
+  padding: 1.5rem 4rem;
+  border-radius: 5px;
+  box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
+}
+.total-income h1 {
+  color: var(--color-income);
+}
+.total-expenses h1 {
+  color: var(--color-expense);
+}
+
+/* STATISTICS */
+.charts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.pie-chart img {
+  width: 30%;
+  height: auto;
+  object-fit: cover;
+}
+.pie-chart-list li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.swatch {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.budget-stats .statistics {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.income-fill {
+  width: 100%;
+  height: 1rem;
+  background: linear-gradient(
+    to right,
+    var(--color-income) 70%,
+    var(--color-expense) 30%
+  );
+  border-radius: 5px;
+  overflow: hidden;
+}
+.income-bar .expense-label {
+  text-align: right;
+}
+
+/* FORM */
+.form {
+  padding: 2rem;
+  background-color: var(--color-bg-surface);
+  border-radius: 5px;
+  box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
+}
+.form h2 {
+  margin-bottom: 1rem;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 5px;
+}
+.form button {
+  background-color: var(--color-gold-accent);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.form button:hover {
+  background-color: var(--color-gold-hover);
+}
+
+/* HISTORY */
+.history {
+  padding: 2rem;
+  background-color: var(--color-bg-surface);
+  border-radius: 5px;
+  box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: 6fr 2fr 2fr 1fr;
+  border-bottom: 1px solid #e5dfd5;
+  margin-top: 10px;
+}
+
+.history-list p {
+  font-weight: 600;
+}
+
+.listed-items {
+  display: grid;
+  grid-template-columns: 6fr 2fr 2fr 1fr;
+  align-items: center;
+}
+
+.js-div {
+  padding: 10px 10px 10px 0;
+  font-size: 1.09rem;
+  box-sizing: 0 4px 16px rgba(15, 23, 42 0.04);
+  border-radius: 1px;
+  border-bottom: 1px solid #e5dfd5;
+}
+
+.js-delete-btn {
+  padding: 10px;
+  color: #ffffff;
+  background-color: #dc5344;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 0.6rem;
+  place-items: center;
+  border: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.js-delete-btn:hover {
+  background-color: #c54234;
+}
+.js-delete-btn:active {
+  transform: scale(0.95);
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <h1>Budget Tracker</h1>
+
+    <main>
+      <div class="grid-container">
+        <!-- FIRST COLUMN -->
+
+        <!-- BALANCE -->
+        <div class="total-balance">
+          <h2>Total Balance</h2>
+          <h1>$10,720.00</h1>
+        </div>
+        <div class="budget-stats-container">
+          <!-- BUDGET STATS -->
+          <div class="budget-stats">
+            <!-- TOTAL INCOME -->
+            <div class="total-income">
+              <h3>Total Income</h3>
+              <h1><span class="trend-up">&uarr;</span>$7,685.00</h1>
+            </div>
+            <div class="total-expenses">
+              <h3>Total Expenses</h3>
+              <h1><span class="trend-down">&darr;</span>$3,966.02</h1>
+            </div>
+          </div>
+          <!-- STATISTICS -->
+          <div class="statistics">
+            <h2>Where the Money Goes</h2>
+            <div class="charts">
+              <div class="pie-chart">
+                <img src="pie-chart.jpeg" alt="expenses pie chart" />
+              </div>
+              <div class="pie-chart-list">
+                <ul>
+                  <li class="legend-item">
+                    <span class="swatch" style="background: #1f9d7a"></span>Food
+                  </li>
+                  <li class="legend-item">
+                    <span class="swatch" style="background: #d4a038"></span>Rent
+                  </li>
+                  <li class="legend-item">
+                    <span class="swatch" style="background: #ea7b2b"></span
+                    >Entertainment
+                  </li>
+                  <li class="legend-item">
+                    <span class="swatch" style="background: #7c5dfa"></span
+                    >Utilities
+                  </li>
+                  <li class="legend-item">
+                    <span class="swatch" style="background: #2563eb"></span
+                    >Others
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="income-bar">
+              <p>income</p>
+              <div class="bar">
+                <div class="income-fill"></div>
+              </div>
+              <p class="expense-label">expenses</p>
+            </div>
+          </div>
+        </div>
+        <!-- SECOND COLUMN -->
+        <div class="form">
+          <h2>Add Transaction</h2>
+          <form id="transaction-form">
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input type="text" id="description" name="description" required />
+            </div>
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" name="amount" required />
+            </div>
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <button type="submit" id="js-add-list">Add</button>
+          </form>
+        </div>
+        <div class="history">
+          <h2>Transaction History</h2>
+          <div class="history-list">
+            <p>Description</p>
+            <p>Amount</p>
+            <p>Type</p>
+          </div>
+          <div id="history-el" class="listed-items"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="index.js" defer></script>
+  </body>
+</html>
