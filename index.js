@@ -1,10 +1,35 @@
+// 1. Prompt on load to set baseline
+let startingBalance =
+  parseFloat(prompt('Enter your starting balance:')) || 10000;
+document.getElementById('balance-display').textContent =
+  startingBalance.toFixed(2);
+
+// 2. Recalculate totals when form is submitted
+document.getElementById('transaction-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const description = document.getElementById('description').value;
+  const amount = parseFloat(document.getElementById('amount').value);
+  const type = document.getElementById('type').value;
+
+  if (description && !isNaN(amount) && type) {
+    historyList.push({ description, amount, type });
+    updateTotals();
+
+    // Clear inputs
+    document.getElementById('description').value = '';
+    document.getElementById('amount').value = '';
+    document.getElementById('type').value = '';
+  }
+});
+
 let historyEl = document.getElementById('history-el');
 const addElement = document.getElementById('js-add-list');
 
 const historyList = [
-  { description: 'Food stuffs', amount: '400', type: 'expense' },
-  { description: 'House Rent', amount: '150', type: 'expense' },
-  { description: 'Salary', amount: '500', type: 'income' },
+  // { description: 'Food stuffs', amount: '400', type: 'expense' },
+  // { description: 'House Rent', amount: '150', type: 'expense' },
+  // { description: 'Salary', amount: '500', type: 'income' },
 ];
 
 renderHistory();
@@ -33,6 +58,7 @@ function renderHistory() {
 addElement.addEventListener('click', (e) => {
   e.preventDefault(); //i am using this to stop the browser from reloading the page since my button is inside the form html element
   addList();
+  updateTotals();
 });
 
 function addList() {
@@ -49,137 +75,32 @@ function addList() {
   });
 
   renderHistory();
+  updateTotals();
   inputElement.value = '';
   amountElement.value = '';
   typeElement.value = '';
 }
 
-/*const todoList = ["make dinner", "wash dishes"];
+// 3. Update all displays dynamically
+function updateTotals() {
+  let totalIncome = 0;
+  let totalExpense = 0;
 
-renderTodoList();
-
-function renderTodoList() {
-  let todoListHTML = "";
-  for (let i = 0; i < todoList.length; i++) {
-    const todo = todoList[i];
-    const html = `<p>${todo}</p>`;
-    todoListHTML += html;
-  }
-  console.log(todoListHTML);
-
-  document.querySelector(".js-todo-list").innerHTML = todoListHTML;
-}
-
-//   const todoList = [];
-function addTodo() {
-  const inputElement = document.querySelector(".js-name-input");
-  const name = inputElement.value;
-  todoList.push(name);
-  console.log(todoList);
-  // document.querySelector(".js-output").innerHTML = todoList;
-  inputElement.value = "";
-
-  renderTodoList();
-}
-
-
-
-
-
-
-
-
-
-
-const todoList = [
-  { name: "make dinner", dueDate: "2025-12-22" },
-  { name: "wash dishes", dueDate: "2025-12-25" },
-];
-
-renderTodoList();
-
-function renderTodoList() {
-  let todoListHTML = "";
-  for (let i = 0; i < todoList.length; i++) {
-    const todoObject = todoList[i];
-    // const name = todoObject.name;
-    // const dueDate =todoObject.dueDate;
-    // shortcut call destructing below
-    const { name, dueDate } = todoObject;
-    const html = `<p>
-    ${name} ${dueDate}
-    <button onclick = "
-    todobuttonList.splice(${i},1);
-    renderTodoList();
-    ">delete</button>
-    </p>`;
-    todoListHTML += html;
-  }
-
-  document.querySelector(".js-todo-list").innerHTML = todoListHTML;
-}
-
-//   const todoList = [];
-function addTodo() {
-  const inputElement = document.querySelector(".js-name-input");
-  const name = inputElement.value;
-  const dateInputElement = document.querySelector(".js-due-date-input");
-  const dueDate = dateInputElement.value;
-  todoList.push({
-    // name: name,
-    // dueDate: dueDate, shortcut below
-    name,
-    dueDate,
+  historyList.forEach((item) => {
+    const itemAmount = parseFloat(item.amount) || 0;
+    if (item.type === 'income') {
+      totalIncome += itemAmount;
+    } else {
+      totalExpense += itemAmount;
+    }
   });
 
+  const currentBalance = startingBalance + totalIncome - totalExpense;
 
-
-
-
-
-  const todoList = [
-  {
-    name: 'make dinner',
-    dueDate: '2022-12-22',
-  },
-  { name: 'wash dishes', dueDate: '2022-12-22' },
-];
-
-renderTodoList();
-
-function renderTodoList() {
-  let todoListHTML = '';
-
-  todoList.forEach(function (todoObject, index) {
-    const { name, dueDate } = todoObject;
-    // GENERATING THE HTML USING JAVASCRIPT
-    const html = `
-        <div>${name}</div>
-        <div>${dueDate}</div>
-        <button onclick = "
-        todoList.splice(${index},1) 
-        renderTodoList();"
-        class ="delete-todo-button">Delete
-        </button>
-          `;
-    todoListHTML += html;
-  });
-
-  document.querySelector('.js-todo-list').innerHTML = todoListHTML;
-
-  console.log(todoListHTML);
+  document.getElementById('balance-display').textContent =
+    currentBalance.toFixed(2);
+  document.getElementById('income-display').textContent =
+    totalIncome.toFixed(2);
+  document.getElementById('expense-display').textContent =
+    totalExpense.toFixed(2);
 }
-
-function addTodo() {
-  const inputElement = document.querySelector('.js-input-name');
-  const dateInputElement = document.querySelector('.js-due-date-input');
-  const name = inputElement.value;
-  const dueDate = dateInputElement.value;
-  todoList.push({
-    // name:name,
-    // dueDate:dueDate
-    name,
-    dueDate,
-  });
-  // console.log(todoList);
-  */
