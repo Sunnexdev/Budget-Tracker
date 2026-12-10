@@ -2,9 +2,9 @@ let historyEl = document.getElementById('history-el');
 const addElement = document.getElementById('js-add-list');
 
 const historyList = [
-  { description: 'Food stuffs', amount: '$400', type: 'expense' },
-  { description: 'House Rent', amount: '$150', type: 'expense' },
-  { description: 'Salary', amount: '$500', type: 'income' },
+  { description: 'Food stuffs', amount: '400', type: 'expense' },
+  { description: 'House Rent', amount: '150', type: 'expense' },
+  { description: 'Salary', amount: '500', type: 'income' },
 ];
 
 renderHistory();
@@ -29,6 +29,7 @@ function renderHistory() {
   }
   historyEl.innerHTML = historyAcc;
 }
+
 addElement.addEventListener('click', (e) => {
   e.preventDefault(); //i am using this to stop the browser from reloading the page since my button is inside the form html element
   addList();

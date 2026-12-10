@@ -37,8 +37,8 @@
 }
 
 body {
-  padding-inline: 6rem;
-  padding-block: 3rem;
+  padding-inline: clamp(1rem, 5vw, 6rem);
+  padding-block: clamp(1.25rem, 4vw, 3rem);
   background-color: var(--bg-color);
 }
 
@@ -56,7 +56,7 @@ h1 {
 /* TOTAL BALANCE */
 .total-balance {
   background-color: var(--color-navy-primary);
-  padding: 4rem 3rem;
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem);
   color: var(--color-text-inverse);
   border-radius: 5px;
 }
@@ -84,7 +84,7 @@ h1 {
 .statistics {
   padding: 2rem;
   background-color: var(--color-bg-surface);
-  padding: 1.5rem 4rem;
+  padding: clamp(0.75rem, 4vw, 1.5rem) clamp(1rem, 3vw, 4rem);
   border-radius: 5px;
   box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
 }
@@ -232,4 +232,25 @@ h1 {
 }
 .js-delete-btn:active {
   transform: scale(0.95);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* STATISTICS */
+  .budget-stats-container {
+    flex-direction: column;
+  }
+
+  .statistics {
+    margin-top: 1rem;
+  }
+
+  .charts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
