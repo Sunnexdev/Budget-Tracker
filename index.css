@@ -223,13 +223,16 @@ h1 {
       0,
       1fr
     );
+  gap: 0.5rem;
+  align-items: center;
   border-bottom: 1px solid #e5dfd5;
   margin-top: 10px;
-  overflow-wrap: anywhere;
+  padding-bottom: 6px;
 }
 
 .history-list p {
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .js-div {
@@ -238,23 +241,28 @@ h1 {
       0,
       1fr
     );
+  gap: 0.5rem;
   align-items: center;
-  padding: 10px 10px 10px 0;
-  font-size: 1.09rem;
+  padding: 10px 4px 10px 0;
+  font-size: 1.05rem;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   border-radius: 1px;
   border-bottom: 1px solid #e5dfd5;
-  overflow-wrap: anywhere;
+}
+
+.js-div > div {
+  overflow-wrap: break-word;
 }
 
 .js-delete-btn {
-  padding: 10px;
+  padding: 8px 10px;
   color: #ffffff;
   background-color: #dc5344;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  border-radius: 0.6rem;
-  place-items: center;
+  border-radius: 0.5rem;
   border: none;
   transition:
     background-color 0.15s ease,
@@ -298,5 +306,21 @@ h1 {
   .charts {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .history {
+    padding: 1.25rem;
+  }
+
+  .history-list,
+  .js-div {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .js-delete-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
   }
 }
