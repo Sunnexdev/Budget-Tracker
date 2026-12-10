@@ -13,27 +13,32 @@
     <main>
       <div class="grid-container">
         <!-- FIRST COLUMN -->
-
-        <!-- BALANCE -->
         <div class="total-balance">
           <h2>Total Balance</h2>
-            <h1>$<span id="balance-display">0.00</span></h1>
+          <h1>$<span id="balance-display">0.00</span></h1>
         </div>
+
         <div class="budget-stats-container">
-          <!-- BUDGET STATS -->
-          <div class="budget-stats">  
-            <!-- TOTAL INCOME -->
+          <div class="budget-stats">
             <div class="total-income">
               <h3>Total Income</h3>
-              <!-- <h1><span class="trend-up">&uarr;</span>$7,685.00</h1> -->
-               <h1><span class="trend-up">&#8593;</span>$<span id="income-display">0.00</span>
+              <h1>
+                <span class="trend-up">&#8593;</span>$<span id="income-display"
+                  >0.00</span
+                >
+              </h1>
             </div>
             <div class="total-expenses">
               <h3>Total Expenses</h3>
-               <h1><span class="trend-down">&#8595;</span>$<span id="expense-display">0.00</span></h1>
+              <h1>
+                <span class="trend-down">&#8595;</span>$<span
+                  id="expense-display"
+                  >0.00</span
+                >
+              </h1>
             </div>
           </div>
-          <!-- STATISTICS -->
+
           <div class="statistics">
             <h2>Where the Money Goes</h2>
             <div class="charts">
@@ -69,6 +74,7 @@
             </div>
           </div>
         </div>
+
         <!-- SECOND COLUMN -->
         <div class="form">
           <h2>Add Transaction</h2>
@@ -79,7 +85,13 @@
             </div>
             <div class="form-group">
               <label for="amount">Amount</label>
-              <input type="number" id="amount" name="amount" required />
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                step="any"
+                required
+              />
             </div>
             <div class="form-group">
               <label for="type">Type</label>
@@ -92,6 +104,7 @@
             <button type="submit" id="js-add-list">Add</button>
           </form>
         </div>
+
         <div class="history">
           <h2>Transaction History</h2>
           <div class="history-list">
@@ -103,7 +116,5 @@
         </div>
       </div>
     </main>
-
-    
   </body>
 </html>

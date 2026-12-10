@@ -1,33 +1,28 @@
 :root {
-  /* Primary & Brand */
-  --color-navy-primary: #0f172a; /* Total Balance card fill, main headings & key figures */
-  --color-gold-accent: #b88a3b; /* "Add" submit button fill & prompt card labels */
-  --color-gold-hover: #a1772e; /* Hover state for primary gold button */
-  --bg-color: #f4efe6; /* Hover state for primary gold button */
+  --color-navy-primary: #0f172a;
+  --color-gold-accent: #b88a3b;
+  --color-gold-hover: #a1772e;
+  --bg-color: #f4efe6;
 
-  /* Neutrals & Surfaces */
-  --color-bg-canvas: #f4efe6; /* Main app background & outer frame */
-  --color-bg-surface: #ffffff; /* Elevated cards (Income, Expenses, Chart, Form, History) */
-  --color-bg-footer: #ebe4d8; /* Bottom localStorage notice banner */
-  --color-border-subtle: #e5dfd5; /* Card outlines, input borders & row dividers */
+  --color-bg-canvas: #f4efe6;
+  --color-bg-surface: #ffffff;
+  --color-bg-footer: #ebe4d8;
+  --color-border-subtle: #e5dfd5;
 
-  /* Typography */
-  --color-text-primary: #111827; /* Primary headings, labels & transaction descriptions */
-  --color-text-secondary: #6b7280; /* Subtitles, hints & timestamps ("1 year ago") */
-  --color-text-inverse: #ffffff; /* Text inside dark navy & gold buttons/cards */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-inverse: #ffffff;
 
-  /* Semantic Status & Badges */
-  --color-income: #16a34a; /* Total Income value/arrow, Income badge text & bar start */
-  --color-income-bg: #dcfce7; /* Soft pill background for Income badges */
-  --color-expense: #dc2626; /* Total Expenses value/arrow, Expense text & trash icons */
-  --color-expense-bg: #fee2e2; /* Soft pill background for Expense & toggle fills */
+  --color-income: #16a34a;
+  --color-income-bg: #dcfce7;
+  --color-expense: #dc2626;
+  --color-expense-bg: #fee2e2;
 
-  /* "Where the Money Goes" Chart Segments */
-  --color-chart-food: #1f9d7a; /* Food slice & legend dot */
-  --color-chart-rent: #d4a038; /* Rent slice & legend dot */
-  --color-chart-entertainment: #ea7b2b; /* Entertainment slice & legend dot */
-  --color-chart-utilities: #7c5dfa; /* Utilities slice & legend dot */
-  --color-chart-others: #2563eb; /* Others slice & legend dot */
+  --color-chart-food: #1f9d7a;
+  --color-chart-rent: #d4a038;
+  --color-chart-entertainment: #ea7b2b;
+  --color-chart-utilities: #7c5dfa;
+  --color-chart-others: #2563eb;
 }
 
 * {
@@ -246,7 +241,6 @@ h1 {
   align-items: center;
   padding: 10px 10px 10px 0;
   font-size: 1.09rem;
-  box-sizing: border-box;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   border-radius: 1px;
   border-bottom: 1px solid #e5dfd5;
@@ -293,7 +287,6 @@ h1 {
     overflow: visible;
   }
 
-  /* STATISTICS */
   .budget-stats-container {
     flex-direction: column;
   }
