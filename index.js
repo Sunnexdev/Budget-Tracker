@@ -103,4 +103,19 @@ function updateTotals() {
     totalIncome.toFixed(2);
   document.getElementById('expense-display').textContent =
     totalExpense.toFixed(2);
+
+  // Calculate proportional widths
+  const totalCashFlow = totalIncome + totalExpense;
+
+  let incomePercentage = 0;
+  let expensePercentage = 0;
+
+  if (totalCashFlow > 0) {
+    incomePercentage = (totalIncome / totalCashFlow) * 100;
+    expensePercentage = (totalExpense / totalCashFlow) * 100;
+  }
+
+  // Update both bar widths
+  document.getElementById('income-fill').style.width = incomePercentage + '%';
+  document.getElementById('expense-fill').style.width = expensePercentage + '%';
 }

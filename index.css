@@ -36,9 +36,17 @@
   margin: 0;
 }
 
+html,
 body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
   padding-inline: clamp(1rem, 5vw, 6rem);
-  padding-block: clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
   background-color: var(--bg-color);
 }
 
@@ -47,16 +55,20 @@ h1 {
 }
 
 .grid-container {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 2rem;
-  margin-top: 1rem;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  overflow: hidden;
 }
 
 /* TOTAL BALANCE */
 .total-balance {
   background-color: var(--color-navy-primary);
-  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem);
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2.5rem);
   color: var(--color-text-inverse);
   border-radius: 5px;
 }
@@ -64,13 +76,14 @@ h1 {
 .total-balance h1 {
   color: var(--color-gold-accent);
   margin-top: 0.5rem;
-  font-size: 2.5rem;
+  font-size: 2.25rem;
 }
 
 /* BUDGETS STATS */
 .budget-stats-container {
   display: flex;
   column-gap: 1rem;
+  min-width: 0;
 }
 
 .budget-stats {
@@ -82,15 +95,16 @@ h1 {
 .total-income,
 .total-expenses,
 .statistics {
-  padding: 2rem;
   background-color: var(--color-bg-surface);
-  padding: clamp(0.75rem, 4vw, 1.5rem) clamp(1rem, 3vw, 4rem);
+  padding: clamp(0.75rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 3rem);
   border-radius: 5px;
   box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
 }
+
 .total-income h1 {
   color: var(--color-income);
 }
+
 .total-expenses h1 {
   color: var(--color-expense);
 }
@@ -102,11 +116,13 @@ h1 {
   align-items: center;
   gap: 2rem;
 }
+
 .pie-chart img {
   width: 30%;
   height: auto;
   object-fit: cover;
 }
+
 .pie-chart-list li {
   list-style: none;
   display: flex;
@@ -127,40 +143,51 @@ h1 {
   display: flex;
   flex-direction: column;
   row-gap: 1rem;
+  min-width: 0;
 }
 
-.income-fill {
+.progress-bar-container {
   width: 100%;
-  height: 1rem;
-  background: linear-gradient(
-    to right,
-    var(--color-income) 70%,
-    var(--color-expense) 30%
-  );
+  height: 20px;
+  background-color: #e0e0e0;
   border-radius: 5px;
   overflow: hidden;
+  display: flex;
 }
-.income-bar .expense-label {
-  text-align: right;
+
+#income-fill {
+  background-color: var(--color-income);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+#expense-fill {
+  background-color: var(--color-expense);
+  height: 100%;
+  transition: width 0.3s ease;
 }
 
 /* FORM */
 .form {
-  padding: 2rem;
+  padding: 1.5rem;
   background-color: var(--color-bg-surface);
   border-radius: 5px;
   box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
 }
+
 .form h2 {
   margin-bottom: 1rem;
 }
+
 .form-group {
   margin-bottom: 1rem;
 }
+
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
 }
+
 .form-group input,
 .form-group select {
   width: 100%;
@@ -168,6 +195,7 @@ h1 {
   border: 1px solid var(--color-border-subtle);
   border-radius: 5px;
 }
+
 .form button {
   background-color: var(--color-gold-accent);
   color: var(--color-text-inverse);
@@ -185,17 +213,24 @@ h1 {
 
 /* HISTORY */
 .history {
-  padding: 2rem;
+  padding: 2.5rem;
   background-color: var(--color-bg-surface);
   border-radius: 5px;
   box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.15);
+  align-self: start;
+  min-height: 0;
+  min-width: 0;
 }
 
 .history-list {
   display: grid;
-  grid-template-columns: 6fr 2fr 2fr 1fr;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr) minmax(
+      0,
+      1fr
+    );
   border-bottom: 1px solid #e5dfd5;
   margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
 .history-list p {
@@ -204,13 +239,18 @@ h1 {
 
 .js-div {
   display: grid;
-  grid-template-columns: 6fr 2fr 2fr 1fr;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr) minmax(
+      0,
+      1fr
+    );
   align-items: center;
   padding: 10px 10px 10px 0;
   font-size: 1.09rem;
-  box-sizing: 0 4px 16px rgba(15, 23, 42 0.04);
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   border-radius: 1px;
   border-bottom: 1px solid #e5dfd5;
+  overflow-wrap: anywhere;
 }
 
 .js-delete-btn {
@@ -230,14 +270,27 @@ h1 {
 .js-delete-btn:hover {
   background-color: #c54234;
 }
+
 .js-delete-btn:active {
   transform: scale(0.95);
 }
 
+.listed-items {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
 /* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
+  html,
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
   .grid-container {
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
   /* STATISTICS */
